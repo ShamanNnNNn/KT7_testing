@@ -1,0 +1,29 @@
+<!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
+<suite name="Selenium Grid Suite" parallel="tests" thread-count="3">
+    <test name="Chrome on Linux">
+        <parameter name="browser" value="chrome"/>
+        <parameter name="platform" value="LINUX"/>
+        <parameter name="gridUrl" value="http://192.168.1.100:4444"/>
+        <classes>
+            <class name="GoogleSearchTest"/>
+        </classes>
+    </test>
+
+    <test name="Firefox on Windows">
+        <parameter name="browser" value="firefox"/>
+        <parameter name="platform" value="WIN11"/>
+        <parameter name="gridUrl" value="http://192.168.1.100:4444"/>
+        <classes>
+            <class name="GoogleSearchTest"/>
+        </classes>
+    </test>
+
+    <test name="Edge on macOS">
+        <parameter name="browser" value="MicrosoftEdge"/>
+        <parameter name="platform" value="MAC"/>
+        <parameter name="gridUrl" value="http://192.168.1.100:4444"/>
+        <classes>
+            <class name="GoogleSearchTest"/>
+        </classes>
+    </test>
+</suite>

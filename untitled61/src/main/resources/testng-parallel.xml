@@ -1,0 +1,62 @@
+<!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
+<suite name="Selenium Grid Parallel Suite"
+       parallel="tests"
+       thread-count="6"
+       data-provider-thread-count="6">
+
+    <test name="Chrome_Linux_Smoke">
+        <parameter name="browser" value="chrome"/>
+        <parameter name="platform" value="LINUX"/>
+        <parameter name="gridUrl" value="http://192.168.1.100:4444"/>
+        <groups>
+            <run>
+                <include name="smoke"/>
+            </run>
+        </groups>
+        <packages>
+            <package name="tests"/>
+        </packages>
+    </test>
+
+    <test name="Firefox_Windows_Regression">
+        <parameter name="browser" value="firefox"/>
+        <parameter name="platform" value="WIN11"/>
+        <parameter name="gridUrl" value="http://192.168.1.100:4444"/>
+        <groups>
+            <run>
+                <include name="regression"/>
+            </run>
+        </groups>
+        <packages>
+            <package name="tests"/>
+        </packages>
+    </test>
+
+    <test name="Edge_MacOS_Smoke">
+        <parameter name="browser" value="MicrosoftEdge"/>
+        <parameter name="platform" value="MAC"/>
+        <parameter name="gridUrl" value="http://192.168.1.100:4444"/>
+        <groups>
+            <run>
+                <include name="smoke"/>
+            </run>
+        </groups>
+        <packages>
+            <package name="tests"/>
+        </packages>
+    </test>
+
+    <test name="Chrome_Windows_Regression">
+        <parameter name="browser" value="chrome"/>
+        <parameter name="platform" value="WIN11"/>
+        <parameter name="gridUrl" value="http://192.168.1.100:4444"/>
+        <groups>
+            <run>
+                <include name="regression"/>
+            </run>
+        </groups>
+        <packages>
+            <package name="tests"/>
+        </packages>
+    </test>
+</suite>
